@@ -107,7 +107,7 @@ These are the numbers the codex prints. They assume saturated input and a free o
 - **1 miner : 2 smelters.** One miner produces 1 ore/s. Each smelter consumes 0.5/s.
 - **2 smelters : 1 constructor.** Smelters produce 1 ingot/s together. A constructor consumes 1/s.
 - **Doubled line:** 2 miners → one normal belt (exactly 2/s) → 4 smelters → one normal belt of ingots (exactly 2/s) → 2 constructors.
-- **Three miners onto one normal belt stall.** A normal belt moves 2 items/s, and three miners produce 3/s. The merger output (or the miners' output buffers) backs up within 20 seconds of simulated time if the downstream is cleared so the belt itself is the constraint. A fast belt moves 4/s, so the same three miners do not stall. The sim test `three miners stall a normal belt and not a fast belt` asserts that.
+- **Three miners onto one normal belt stall.** A normal belt moves 2 items/s. Merger priority keeps the back and left miners moving and fills the right miner's output buffer (4 items plus one pending craft) within 20 seconds, while the depot is cleared so the belt is the constraint. A fast belt moves 4/s, so the same three miners keep empty output buffers. The sim test `three miners stall a normal belt and not a fast belt` asserts that.
 - **One plate constructor and one rod constructor feed two frame assemblers**, or one assembler with surplus.
 - **One iron smelter and one copper smelter feed two foundries**, or one foundry with surplus.
 

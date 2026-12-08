@@ -78,9 +78,11 @@ Do not pull items in a separate phase. Leaving a belt onto a building *is* the p
 
 For each machine, in row-major order:
 
-1. If `pending` is set: try to push it into the output buffer (room remains, and the buffer is empty or already that id). On success clear `pending`. Do not start or advance a craft in the same produce call if `pending` was set at the start of the call.
-2. Else if `craft > 0`: decrement `craft`. If it reaches 0, push the recipe output into the output buffer or set `pending` if the buffer cannot take it. The recipe is the one resolved when the craft started; store that output id on the craft by keeping `pending` only for the blocked case and applying the output immediately when `craft` hits 0. Implementation note: remember the output id in `pending` *only* when blocked; when the craft starts, store the output id in a field `craftOut`. When `craft` hits 0, output `craftOut`.
-3. Else (idle, `craft === 0`, `pending` null): if a recipe resolves and inputs are present, subtract inputs and set `craft` to the recipe's tick count and `craftOut` to the output id. Do not decrement on the starting tick. The craft resolves on the Nth later produce phase.
+1. If `pending` is set: try to push it into the output buffer (room remains, and the buffer is empty or already that id). On success clear `pending`. Do not start or advance a craft in that same produce call.
+2. Else if `craft > 0`: decrement `craft` by 1. If it is still above 0, stop. If it hits 0, push `craftOut` into the output buffer, or set `pending` to `craftOut` and stop when the buffer cannot take it. Clear `craftOut` either way. When the push succeeds, fall through and try to start the next craft in this same call.
+3. If still idle (`craft === 0` and `pending` is null): when a recipe resolves and its inputs are present, subtract one set of inputs, set `craft` to the recipe's tick count, and set `craftOut` to the output id. Do not decrement `craft` in the call that set it.
+
+Net rate: a machine that stays fed and unblocked emits one item every `ticks` produce phases. The first emit is on tick `1 + ticks` if the machine was idle when tick 1 began (miner: tick 21, then 41, 61, …). This is the content-doc rate, not `ticks + 1`.
 
 Required extra field: `craftOut: ItemId | null`.
 

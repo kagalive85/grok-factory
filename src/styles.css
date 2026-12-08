@@ -1,0 +1,46 @@
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #f4f0e6;
+  --color-paper-2: #e7e1d4;
+  --color-ink: #1c2430;
+  --color-muted: #5c6b7a;
+  --color-cobalt: #2457f5;
+  --color-line: #d9d3c7;
+  --color-iron: #2f5fd0;
+  --color-copper: #e07a2f;
+  --color-quartz: #14938f;
+  --font-sans: "Outfit", "Avenir Next", "Segoe UI", sans-serif;
+  --font-display: "Fraunces", "Iowan Old Style", Palatino, serif;
+  --radius: 1rem;
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+}
+
+.pad-safe {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
+
+.swatch-iron { background: var(--color-iron); }
+.swatch-copper { background: var(--color-copper); }
+.swatch-quartz { background: var(--color-quartz); }
+.swatch-built { background: var(--color-ink); }

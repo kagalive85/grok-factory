@@ -183,7 +183,7 @@ Faults are visible on the tile as well as in the inspector: a missing recipe sho
 Show at most one. Advance when the condition is met or the player dismisses the current line.
 
 1. "Iron is blue. Copper is orange. Put a miner on a patch." — advance when a miner exists.
-2. "Drag a belt off the miner. Belts only move forward, the way the chevron points." — advance when a belt exists.
+2. "Stand the miner on the rim of a patch, notch aimed onto bare paper, then drag a belt that way. Belts cannot sit on ore, and they only move the way the chevron points." — advance when a belt exists.
 3. "A smelter takes ore from a belt aimed into its side, and pushes ingots out the notched side." — advance when a smelter exists.
 4. "Aim a belt into the depot at the center. It keeps everything, and spends it on the order." — advance when the warehouse is non-empty.
 5. "Constructors can make more than one thing. Select one and lock the recipe." — advance when the first story order completes, then hide the coach.
